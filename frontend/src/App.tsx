@@ -5,6 +5,8 @@ import { ResultCard } from "./ResultCard";
 const SAMPLE =
   "Large pile of construction debris and broken concrete dumped behind the warehouse on Maple Street near the river. Looks like asbestos tiles mixed in. Kids play nearby.";
 
+const API_URL = import.meta.env.VITE_API_URL ?? "";
+
 export default function App() {
   const [complaint, setComplaint] = useState("");
   const [result, setResult] = useState<AnalysisResult | null>(null);
@@ -18,7 +20,7 @@ export default function App() {
     setResult(null);
 
     try {
-      const res = await fetch("/api/analyze", {
+      const res = await fetch(`${API_URL}/api/analyze`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ complaint }),
@@ -42,7 +44,10 @@ export default function App() {
     <div className="page">
       <header className="header">
         <h1>Dumping Complaint Analyzer</h1>
-        <p>Paste an illegal dumping report. Gemini extracts location, waste type, risk, and action.</p>
+        <p>
+          Paste an illegal dumping report. Gemini extracts location, waste type,
+          risk, and action.
+        </p>
       </header>
 
       <form className="form" onSubmit={handleAnalyze}>
@@ -56,7 +61,11 @@ export default function App() {
           required
         />
         <div className="actions">
-          <button type="button" className="ghost" onClick={() => setComplaint(SAMPLE)}>
+          <button
+            type="button"
+            className="ghost"
+            onClick={() => setComplaint(SAMPLE)}
+          >
             Use sample
           </button>
           <button type="submit" disabled={loading || !complaint.trim()}>
